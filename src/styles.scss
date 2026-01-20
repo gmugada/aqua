@@ -1,0 +1,290 @@
+// Custom Theming for Angular Material
+// For more information: https://material.angular.io/guide/theming
+@use '@angular/material' as mat;
+
+// Plus imports for other components in your app.
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+// Include the common styles for Angular Material. We include this here so that you only
+// have to load a single css file for Angular Material in your app.
+// Be sure that you only ever include this mixin once!
+@include mat.elevation-classes();
+@include mat.app-background();
+
+// Define the palettes for your theme using the Material Design palettes available in palette.scss
+// (imported above). For each palette, you can optionally specify a default, lighter, and darker
+// hue. Available color palettes: https://material.io/design/color/
+.hero-overlay { background: rgba(10, 36, 99, 0.55); } .section-title { @apply text-3xl md:text-4xl font-extrabold tracking-tight; } .sub-title { @apply text-lg md:text-xl text-gray-700}
+$aqua-primary-palette: (
+  50: #e8f2f3,
+  100: #c5dfe2,
+  200: #9fcacf,
+  300: #78b5bc,
+  400: #5ba5ad,
+  500: #1B6C6C,
+  600: #388d97,
+  700: #30828d,
+  800: #287883,
+  900: #1b6772,
+  A100: #adf3ff,
+  A200: #7aecff,
+  A400: #47e5ff,
+  A700: #2ee1ff,
+  contrast: (
+    50: #1B6C6C,
+    100: #1B6C6C,
+    200: #1B6C6C,
+    300: #1B6C6C,
+    400: #1B6C6C,
+    500: #ffffff,
+    600: #ffffff,
+    700: #ffffff,
+    800: #ffffff,
+    900: #ffffff,
+    A100: #1B6C6C,
+    A200: #1B6C6C,
+    A400: #1B6C6C,
+    A700: #1B6C6C,
+  ),
+);
+
+$aqua-accent-palette: (
+  50: #e5f4f3,
+  100: #bee4e1,
+  200: #93d3cd,
+  300: #67c1b8,
+  400: #47b3a9,
+  500: #26a69a,
+  600: #1B6C6C,
+  700: #1c9588,
+  800: #178b7e,
+  900: #0d7b6c,
+  A100: #1B6C6C,
+  A200: #1B6C6C,
+  A400: #1B6C6C,
+  A700: #1B6C6C,
+  contrast: (
+    50: #1B6C6C,
+    100: #1B6C6C,
+    200: #1B6C6C,
+    300: #1B6C6C,
+    400: #1B6C6C,
+    500: #ffffff,
+    600: #ffffff,
+    700: #ffffff,
+    800: #ffffff,
+    900: #ffffff,
+    A100: #1B6C6C,
+    A200: #1B6C6C,
+    A400: #1B6C6C,
+    A700: #1B6C6C,
+  ),
+);
+$ApplicationUI-primary: mat.m2-define-palette($aqua-primary-palette, 500);
+$ApplicationUI-accent: mat.m2-define-palette(
+  $aqua-accent-palette,
+  A200,
+  A100,
+  A400
+);
+$my-typography: mat.m2-define-typography-config(
+  $font-family: 'Montserrat',
+);
+
+// The warn palette is optional (defaults to red).
+$ApplicationUI-warn: mat.m2-define-palette(mat.$m2-red-palette);
+
+// Create the theme object. A theme consists of configurations for individual
+// theming systems such as "color" or "typography".
+$ApplicationUI-theme: mat.m2-define-light-theme(
+  (
+    color: (
+      primary: $ApplicationUI-primary,
+      accent: $ApplicationUI-accent,
+      warn: $ApplicationUI-warn,
+    ),
+    typography: $my-typography,
+  )
+);
+
+// Include theme styles for core and each component used in your app.
+// Alternatively, you can import and @include the theme mixins for each component
+// that you are using.
+
+:host ::ng-deep .mat-mdc-table .mat-mdc-header-cell {
+  padding-left: 9px;
+  // background-color: #1B6C6C;
+  color: #ffffff;
+}
+
+.mat-mdc-form-field.mat-mdc-form-field.mat-mdc-form-field.mat-mdc-form-field.mat-mdc-form-field
+  .mdc-notched-outline__notch {
+  border-right-style: hidden;
+}
+
+@include mat.all-component-themes($ApplicationUI-theme);
+@import url('https://fonts.googleapis.com/css?family=Montserrat:500,700');
+/* You can add global styles to this file, and also import other style files */
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'Montserrat', sans-serif;
+  font-size: large;
+}
+
+.mat-mdc-raised-button {
+  color: white !important;
+}
+
+html,
+body {
+  background: #f9f9f9;
+}
+
+.mat-mdc-table .mdc-data-table__row:hover {
+  cursor: pointer;
+  background-color: #e5f4f3 !important;
+}
+
+.mat-sort-header-content {
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.mat-mdc-snack-bar-container {
+  &.green-snackbar {
+    --mdc-snackbar-container-color: #030e0d;
+    --mat-mdc-snack-bar-button-color: #fff;
+    --mdc-snackbar-supporting-text-color: #fff;
+  }
+
+  &.red-snackbar {
+    --mdc-snackbar-container-color: #9f1239;
+    --mat-mdc-snack-bar-button-color: #fff;
+    --mdc-snackbar-supporting-text-color: #fff;
+  }
+}
+
+.filter-list {
+  .mat-mdc-menu-content.mdc-list {
+    background-color: #e8f2f3 !important;
+    color: #1b6772 !important;
+  }
+
+  li.mat-mdc-menu-item {
+    background-color: #e8f2f3 !important;
+  }
+}
+
+.bg-critical {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+.bg-urgent {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+.bg-high {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+.bg-medium {
+  background-color: #ffeeba;
+  color: #856404;
+}
+
+.bg-low {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.bg-default {
+  background-color: #e2e3e5;
+  color: #6c757d;
+}
+
+.px-2 {
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+}
+
+.py-0-5 {
+  padding-top: 0.125rem;
+  padding-bottom: 0.125rem;
+}
+
+.rounded {
+  border-radius: 0.25rem;
+}
+
+.font-mono {
+  font-family: monospace;
+}
+
+.readonlyfield {
+  opacity: 10.5;
+  pointer-events: none;
+
+  &.mat-mdc-form-field .mat-mdc-floating-label.mdc-floating-label {
+    pointer-events: none;
+    opacity: 10.5;
+  }
+}
+
+// Force form field input and label color
+.mat-mdc-form-field {
+  color: #1b1b1b !important;
+
+  .mat-mdc-floating-label {
+    color: #1b1b1b !important;
+    font-weight: 600;
+  }
+
+  .mat-mdc-input-element {
+    color: #1b1b1b !important;
+    font-weight: 500;
+  }
+}
+
+input,
+label,
+textarea {
+  @apply text-gray-900;
+}
+
+.mat-mdc-form-field .mat-mdc-floating-label,
+.mat-mdc-form-field .mat-mdc-input-element {
+  color: #1b1b1b !important;
+}
+
+// Base button styling
+.mat-mdc-button,
+.mat-mdc-raised-button,
+.mat-mdc-unelevated-button,
+.mat-mdc-outlined-button {
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 14px;
+  border-radius: 4px;
+}
+
+:host
+  ::ng-deep
+  mat-form-field.mat-form-field-required
+  .mat-form-field-label
+  .mat-form-field-required-marker {
+  color: red;
+}
+
+span.mat-mdc-form-field-required-marker.mdc-floating-label--required.ng-star-inserted {
+  color: red;
+}

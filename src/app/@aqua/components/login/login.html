@@ -1,0 +1,203 @@
+<mat-toolbar class="fixed top-0 w-full z-50 bg-transparent text-white">
+  <div class="container mx-auto flex justify-between items-center">
+    <h1 class="text-2xl font-bold tracking-wide">
+      RVIN Bio Pharma
+    </h1>
+
+<nav class="hidden md:flex space-x-6 text-sm font-medium">
+  <a class="hover:text-[#CAF0F8] cursor-pointer" (click)="scrollTo('home')">Home</a>
+  <a class="hover:text-[#CAF0F8] cursor-pointer" (click)="scrollTo('products')">Products</a>
+  <a class="hover:text-[#CAF0F8] cursor-pointer" (click)="scrollTo('products')">Aquaculture</a>
+  <a class="hover:text-[#CAF0F8] cursor-pointer" (click)="scrollTo('contact')">Contact</a>
+</nav>
+
+  </div>
+</mat-toolbar>
+<section id="home" class="h-screen bg-cover bg-center relative" style="background-image: url('/assets/aqua-hero.jpg')">
+  <div class="absolute inset-0 bg-gradient-to-r from-[#03045E]/80 to-[#0077B6]/60"></div>
+
+  <div class="relative h-full container mx-auto flex items-center">
+    <div class="max-w-2xl text-white">
+      <p class="uppercase text-sm tracking-widest text-[#CAF0F8] mb-2">
+        Sustainable Aquaculture Solutions
+      </p>
+
+      <h2 class="text-5xl font-extrabold leading-tight mb-6">
+        Advancing Fish & Shrimp Health<br />
+        Through Science
+      </h2>
+
+      <p class="text-lg text-[#E0F7FA] mb-8">
+        RVIN Bio Pharma delivers high-quality minerals, probiotics and
+        aqua-health medicines designed to improve growth, immunity
+        and water quality in modern aquaculture systems.
+      </p>
+
+      <div class="flex gap-4">
+        <span class="bg-[#00B4D8] px-6 py-2 cursor-pointer" (click)="scrollTo('products')">
+          Explore Products
+        </span>
+
+        <span class="border border-white text-white px-6 py-2 cursor-pointer" (click)="scrollTo('contact')">
+          Contact Us
+        </span>
+      </div>
+
+    </div>
+  </div>
+</section>
+<section class="py-20 bg-white">
+  <div class="container mx-auto grid md:grid-cols-2 gap-12 items-center">
+    <div>
+      <h3 class="text-4xl font-bold text-[#023E8A] mb-6">
+        What is Modern Aquaculture?
+      </h3>
+
+      <p class="text-[#03045E] mb-4 leading-relaxed">
+        Aquaculture is the backbone of global seafood production.
+        With increasing demand, disease prevention, water quality
+        management and nutrition have become critical.
+      </p>
+
+      <p class="text-[#03045E] leading-relaxed">
+        RVIN Bio Pharma focuses on eco-friendly, scientifically
+        proven solutions that support sustainable farming while
+        increasing yield and profitability for farmers.
+      </p>
+    </div>
+
+    <img src="assets/image.png" class="rounded-xl shadow-lg" alt="Aquaculture Farming" />
+  </div>
+</section>
+<section class="py-20 bg-[#F1FAFF]"  id="products">
+  <h3 class="text-4xl font-bold text-center text-[#023E8A] mb-12">
+    ✨ Our Aqua Health Products
+  </h3>
+
+  <div class="container mx-auto grid md:grid-cols-3 gap-10">
+    <mat-card *ngFor="let product of products"
+      class="rounded-xl border border-[#00B4D8] hover:shadow-xl transition flex flex-col overflow-hidden">
+      <div class="h-48 overflow-hidden">
+        <img mat-card-image [src]="product.image" class="w-full h-full object-cover"
+          alt="{{ product.name }} product image" />
+      </div>
+
+      <mat-card-content class="p-6 flex-grow">
+        <h4 class="text-xl font-semibold text-[#0077B6] mb-2">
+          {{ product.name }}
+        </h4>
+
+        <p class="text-sm text-[#03045E] mb-4">
+          {{ product.description }}
+        </p>
+
+        <ul class="text-sm list-disc ml-4 text-[#0096C7]">
+          <li *ngFor="let benefit of product.benefits">{{ benefit }}</li>
+        </ul>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</section>
+<section class="py-20 bg-white">
+  <h3 class="text-4xl font-bold text-center text-[#023E8A] mb-12">
+    Why Choose RVIN?
+  </h3>
+
+  <div class="container mx-auto grid md:grid-cols-2 gap-8">
+    <mat-card class="p-6 border border-[#90E0EF]">
+      <h4 class="text-xl font-semibold text-[#0077B6] mb-2">
+        Science-Driven Formulations
+      </h4>
+      <p class="text-[#03045E]">
+        Developed using research-backed ingredients for maximum
+        absorption and effectiveness.
+      </p>
+    </mat-card>
+
+    <mat-card class="p-6 border border-[#90E0EF]">
+      <h4 class="text-xl font-semibold text-[#0077B6] mb-2">
+        Farmer-Focused Results
+      </h4>
+      <p class="text-[#03045E]">
+        Improved survival rate, faster growth and better water
+        parameters.
+      </p>
+    </mat-card>
+  </div>
+</section>
+
+<section   id="contact" class="bg-[#F9FBFC] py-20 border-t border-gray-200">
+  <div class="container mx-auto px-6">
+
+    <div class="grid md:grid-cols-4 gap-10 text-sm text-[#023E8A]">
+
+      <!-- Brand -->
+      <div>
+        <h4 class="text-xl font-bold mb-4 text-[#03045E]">
+          RVIN Bio Pharma
+        </h4>
+        <p class="leading-relaxed text-[#555]">
+          Science-driven aquaculture health solutions focused on
+          shrimp and fish farming sustainability.
+        </p>
+      </div>
+
+      <!-- Sections -->
+      <div>
+        <h5 class="font-semibold mb-3 uppercase tracking-wide text-[#0077B6]">
+          Sections
+        </h5>
+        <ul class="space-y-2 text-[#555]">
+          <li><a class="hover:text-[#0077B6]">Home</a></li>
+          <li><a class="hover:text-[#0077B6]">Products</a></li>
+          <li><a class="hover:text-[#0077B6]">Aquaculture</a></li>
+          <li><a class="hover:text-[#0077B6]">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Features -->
+      <div>
+        <h5 class="font-semibold mb-3 uppercase tracking-wide text-[#0077B6]">
+          Features
+        </h5>
+        <ul class="space-y-2 text-[#555]">
+          <li>Fish & Shrimp Medicines</li>
+          <li>Water Quality Solutions</li>
+          <li>Probiotics & Minerals</li>
+          <li>Farmer Support</li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <h5 class="font-semibold mb-3 uppercase tracking-wide text-[#0077B6]">
+          Contact
+        </h5>
+        <ul class="space-y-2 text-[#555]">
+          <li>📍 Vizianagaram, AP, India</li>
+          <li>📞 +91 98765 43210</li>
+          <li>✉️ rvinbiopharma@gmail.com</li>
+        </ul>
+
+        <div class="flex gap-4 mt-4 text-[#0077B6] text-lg">
+          <a><mat-icon>facebook</mat-icon></a>
+          <a><mat-icon>linkedin</mat-icon></a>
+          <a><mat-icon>mail</mat-icon></a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<footer class="bg-white border-t border-gray-200 py-6">
+  <div class="container mx-auto px-6 text-center text-xs text-gray-500">
+    <p>
+      © 2026 RVIN Bio Pharma Aqua Health & Care. All rights reserved.
+    </p>
+    <p class="mt-1">
+      Designed & Developed by Ganesh
+    </p>
+  </div>
+</footer>
